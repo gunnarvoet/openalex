@@ -72,7 +72,8 @@ def cmd_field_map(args: argparse.Namespace, client: OpenAlexClient) -> None:
         include_authors=args.authors,
         include_institutions=args.institutions,
     )
-    print(formatting.format_field_map(field_data))
+    statuses = annotate_works(field_data.get("works", []))
+    print(formatting.format_field_map(field_data, zotero_statuses=statuses))
 
 
 def cmd_doi(args: argparse.Namespace, client: OpenAlexClient) -> None:

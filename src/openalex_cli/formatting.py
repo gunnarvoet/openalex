@@ -194,13 +194,18 @@ def format_author(author: dict) -> str:
     return "\n".join(lines)
 
 
-def format_field_map(field_data: dict) -> str:
+def format_field_map(
+    field_data: dict,
+    zotero_statuses: dict[str, str] | None = None,
+) -> str:
     """Format field map results (works + optional authors + institutions).
 
     Parameters
     ----------
     field_data : dict
         Dict with optional keys: 'works', 'authors', 'institutions', 'meta'.
+    zotero_statuses : dict[str, str] or None, optional
+        Mapping of normalized DOI -> Zotero status string.
 
     Returns
     -------
@@ -224,7 +229,7 @@ def format_field_map(field_data: dict) -> str:
     works = field_data.get("works") or []
     if works:
         sections.append("## Works\n")
-        sections.append(format_work_list(works))
+        sections.append(format_work_list(works, zotero_statuses=zotero_statuses))
 
     authors = field_data.get("authors") or []
     if authors:
