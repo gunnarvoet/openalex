@@ -8,11 +8,25 @@ Results are formatted as Markdown and cross-referenced against a local [Zotero](
 
 Requires Python 3.11+.
 
+Run without installing:
+
+```bash
+uvx --from /path/to/openalex openalex search "ocean mixing"
+```
+
+Or install persistently as a tool:
+
+```bash
+uv tool install --from /path/to/openalex openalex-cli
+```
+
+For local development:
+
 ```bash
 uv pip install -e .
 ```
 
-For development (adds pytest and ruff):
+For development with test/lint tools (adds pytest and ruff):
 
 ```bash
 uv pip install -e ".[dev]"
