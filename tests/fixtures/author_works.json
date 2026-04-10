@@ -1,0 +1,16 @@
+{
+    "meta": {"count": 45, "per_page": 25, "page": 1},
+    "results": [
+        {
+            "id": "https://openalex.org/W2741809807",
+            "doi": "https://doi.org/10.1175/jpo-d-19-0123.1",
+            "title": "Turbulent mixing in a fjord",
+            "publication_year": 2020,
+            "cited_by_count": 42,
+            "authorships": [{"author": {"id": "https://openalex.org/A5023888391", "display_name": "Gunnar Voet"}, "institutions": []}],
+            "primary_location": {"source": {"display_name": "Journal of Physical Oceanography"}},
+            "abstract_inverted_index": {"Turbulent": [0], "mixing": [1]},
+            "open_access": {"is_oa": true, "oa_url": "https://example.com/paper.pdf"}
+        }
+    ]
+}

@@ -1,0 +1,54 @@
+{
+    "id": "https://openalex.org/W2741809807",
+    "doi": "https://doi.org/10.1175/jpo-d-19-0123.1",
+    "title": "Turbulent mixing in a fjord",
+    "publication_year": 2020,
+    "cited_by_count": 42,
+    "authorships": [
+        {
+            "author": {
+                "id": "https://openalex.org/A5023888391",
+                "display_name": "Gunnar Voet"
+            },
+            "institutions": [{"display_name": "Scripps Institution of Oceanography"}]
+        },
+        {
+            "author": {
+                "id": "https://openalex.org/A5012345678",
+                "display_name": "Matthew Alford"
+            },
+            "institutions": [{"display_name": "Scripps Institution of Oceanography"}]
+        }
+    ],
+    "primary_location": {
+        "source": {"display_name": "Journal of Physical Oceanography"}
+    },
+    "abstract_inverted_index": {
+        "Turbulent": [0],
+        "mixing": [1, 15],
+        "in": [2, 10],
+        "a": [3],
+        "fjord": [4],
+        "is": [5],
+        "driven": [6],
+        "by": [7],
+        "internal": [8],
+        "waves": [9],
+        "the": [11],
+        "deep": [12],
+        "ocean": [13],
+        "interior.": [14]
+    },
+    "open_access": {
+        "is_oa": true,
+        "oa_url": "https://example.com/paper.pdf"
+    },
+    "referenced_works": [
+        "https://openalex.org/W1000000001",
+        "https://openalex.org/W1000000002"
+    ],
+    "related_works": [
+        "https://openalex.org/W2000000001",
+        "https://openalex.org/W2000000002"
+    ]
+}
