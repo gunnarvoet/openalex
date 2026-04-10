@@ -95,9 +95,10 @@ def test_batch_fetch_works_splits_batches(monkeypatch):
     client = OpenAlexClient.__new__(OpenAlexClient)
     calls: list[dict] = []
 
-    def fake_get(endpoint, params=None):
-        calls.append({"endpoint": endpoint, "params": params})
+    def fake_get(_endpoint, params=None):
+        calls.append({"endpoint": _endpoint, "params": params})
         # Return a fake work for each ID in the batch
+        assert params is not None
         ids_in_filter = params["filter"].replace("openalex_id:", "").split("|")
         return {"results": [{"id": f"https://openalex.org/{wid}"} for wid in ids_in_filter]}
 
