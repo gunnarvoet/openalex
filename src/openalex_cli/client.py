@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-import os
 import time
 from types import TracebackType
 from typing import Any
 
 import httpx
+
+from openalex_cli.config import get_config
 
 BASE_URL = "https://api.openalex.org"
 USER_AGENT = "openalex-cli/0.1.0 (https://github.com/openalex-cli)"
@@ -33,8 +34,9 @@ class OpenAlexClient:
     ----------
     api_key : str or None, optional
         OpenAlex API key. If None, falls back to the ``OPENALEX_API_KEY``
-        environment variable. If neither is set, the polite pool mailto
-        parameter is used instead.
+        environment variable or the ``api_key`` field in
+        ``~/.config/openalex/config.yml``. If no key is configured, the
+        ``mailto`` parameter is used for polite-pool access.
 
     Examples
     --------
@@ -43,7 +45,7 @@ class OpenAlexClient:
     """
 
     def __init__(self, api_key: str | None = None) -> None:
-        self._api_key = api_key or os.environ.get("OPENALEX_API_KEY")
+        self._api_key = api_key or get_config()["api_key"]
         self._client = httpx.Client(
             base_url=BASE_URL,
             headers={"User-Agent": USER_AGENT},
@@ -83,7 +85,10 @@ class OpenAlexClient:
         """
         if self._api_key:
             return {"api_key": self._api_key}
-        return {"mailto": "user@example.com"}
+        mailto = get_config()["mailto"]
+        if mailto:
+            return {"mailto": mailto}
+        return {}
 
     # ------------------------------------------------------------------
     # Public API

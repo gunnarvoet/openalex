@@ -2,16 +2,18 @@
 
 from __future__ import annotations
 
-import os
 import sqlite3
 import sys
 from pathlib import Path
+
+from openalex_cli.config import get_config
 
 
 def get_zotero_db_path() -> Path:
     """Return path to Zotero SQLite database.
 
-    Uses ``ZOTERO_DB`` environment variable if set, otherwise defaults to
+    Resolution order: ``ZOTERO_DB`` environment variable, then
+    ``zotero_db`` in ``~/.config/openalex/config.yml``, then
     ``~/Zotero/zotero.sqlite``.
 
     Returns
@@ -19,16 +21,14 @@ def get_zotero_db_path() -> Path:
     Path
         Path to the Zotero SQLite database file.
     """
-    env = os.environ.get("ZOTERO_DB")
-    if env:
-        return Path(env)
-    return Path.home() / "Zotero" / "zotero.sqlite"
+    return Path(get_config()["zotero_db"])
 
 
 def get_bibtex_db_path() -> Path:
     """Return path to Better BibTeX SQLite database.
 
-    Uses ``BIBTEX_DB`` environment variable if set, otherwise defaults to
+    Resolution order: ``BIBTEX_DB`` environment variable, then
+    ``bibtex_db`` in ``~/.config/openalex/config.yml``, then
     ``~/Zotero/better-bibtex-search.sqlite``.
 
     Returns
@@ -36,10 +36,7 @@ def get_bibtex_db_path() -> Path:
     Path
         Path to the Better BibTeX SQLite database file.
     """
-    env = os.environ.get("BIBTEX_DB")
-    if env:
-        return Path(env)
-    return Path.home() / "Zotero" / "better-bibtex-search.sqlite"
+    return Path(get_config()["bibtex_db"])
 
 
 def _normalize_doi(doi: str) -> str:
